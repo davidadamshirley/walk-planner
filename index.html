@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Walk Planner · free-first walking days with Grok</title>
+<meta name="description" content="Pick a city, days, pace and interests; get lettered walking routes with Free/Paid stops, maps and Google Maps links.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><h1>🚶 Walk Planner</h1><p class="sub">Free-first walking days: lettered stops, at most one paid stop a day, and a Google Maps walking link per day.</p></header>
+<main>
+<div id="banner" class="banner" role="status">Sample mode: example data, not live Grok output</div>
+<section class="panel" aria-label="Plan settings">
+<form id="f">
+<label>Mode<select id="mode"><option value="sample">Sample (no key)</option><option value="live">Live (Grok, your key)</option></select></label>
+<label>City<input id="city" value="Lisbon" required></label>
+<label>Days (1–5)<input id="days" type="number" min="1" max="5" value="2"></label>
+<label>Pace<select id="pace"><option>relaxed</option><option selected>moderate</option><option>brisk</option></select></label>
+<label class="span">Interests<input id="interests" value="history, viewpoints"></label>
+<label>Start landmark (optional, public place)<input id="start" placeholder="e.g. main station"></label>
+<div id="livebox" class="span" hidden>
+<div class="tw"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px">
+<label>xAI API key<input id="key" type="password" autocomplete="off" placeholder="xai-..."></label>
+<label>Model<input id="model" value="grok-4.7"></label>
+<label>Source<select id="src"><option value="web">Responses API + web_search (live)</option><option value="chat">Chat completions (model knowledge, not live)</option></select></label></div></div>
+<label style="flex-direction:row;align-items:center;margin-top:8px"><input id="rem" type="checkbox"> Remember key on this device (localStorage)</label>
+<p class="small">Your key goes only from your browser directly to api.x.ai. Never committed, never sent anywhere else.</p>
+</div>
+<div class="span row"><button id="go" type="submit">Plan my walks</button><span id="status" class="small" role="status"></span></div>
+</form></section>
+<div id="out"></div>
+</main>
+<footer>
+<p>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · Maps by <a href="https://leafletjs.com">Leaflet</a>. Verify opening hours before you go; plans are suggestions, not guarantees.</p>
+<p>Built with Grok (xAI API) by David Adam Shirley · <a href="https://x.com/xdas83">@xdas83</a> · MIT · <a href="https://github.com/davidadamshirley/walk-planner">repo</a> · <a href="https://davidadamshirley.github.io/portfolio/">portfolio</a></p>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="samples.js"></script>
+<script src="app.js"></script>
+</body></html>
